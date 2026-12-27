@@ -78,8 +78,8 @@ export default function CricketGround({ lastBall, scoreboard, recentBalls = [], 
       aria-label="Cricket ground"
       className={
         full
-          ? "fixed inset-0 z-[100] flex flex-col bg-[#040b22] p-3 sm:p-5 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
-          : "relative flex flex-col rounded-2xl border border-blue-700/60 bg-[#08163a] p-3"
+          ? "fixed inset-0 z-[100] flex flex-col bg-navy-900 p-3 sm:p-5 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+          : "relative flex flex-col rounded-2xl border border-blue-700/60 bg-navy-900 p-3"
       }
     >
       <div className="flex items-start justify-between gap-3">

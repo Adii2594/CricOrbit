@@ -20,7 +20,7 @@ export default function LiveMiniPlayer() {
   }, [hidden]);
 
   if (hidden || !match || closed === match.id) return null;
-  const score = match.innings_scores?.at(-1);
+  const score = match.innings_scores?.find((i) => i.innings_number === match.current_innings);
   return (
     <div className="fixed right-3 bottom-20 lg:bottom-4 z-40 w-60 rounded-2xl border border-navy-600 bg-navy-900 p-3 shadow-xl">
       <button onClick={() => setClosed(match.id)} aria-label="Close mini score" className="absolute right-2 top-2 text-slate-400"><X className="h-4 w-4" /></button>

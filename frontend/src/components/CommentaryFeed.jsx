@@ -59,7 +59,7 @@ export default function CommentaryFeed({ balls = [], limit }) {
                 <span className="min-w-0 flex-1">
                   <span className="flex flex-wrap items-center gap-2 text-[11px] text-slate-400">
                     {b.bowler_name} to {b.batter_name}
-                    {b.commentary_source === "ai" && <span className="flex items-center gap-1 text-purple-300"><Sparkles className="h-3 w-3" />AI</span>}
+                    {b.commentary_source === "ai" && <span className="flex items-center gap-1 text-purple-700"><Sparkles className="h-3 w-3" />AI</span>}
                     <span className="ml-auto">{formatTime(b.created_at)}</span>
                   </span>
                   <span className="block break-words">{b.commentary}</span>

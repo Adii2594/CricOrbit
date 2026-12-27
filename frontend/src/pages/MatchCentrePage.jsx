@@ -219,7 +219,7 @@ function MatchCentre({ matchId }) {
   return (
     <div className="grid gap-3 xl:grid-cols-[minmax(0,1fr)_22rem]">
       <div className="space-y-3 min-w-0">
-        <section aria-label="Live scoreboard" className="rounded-2xl border border-blue-700/60 bg-[radial-gradient(ellipse_at_top_left,#1d4ed8_0%,#0a1a45_45%,#050d26_100%)] p-4">
+        <section aria-label="Live scoreboard" className="rounded-2xl border border-blue-700/60 bg-[radial-gradient(ellipse_at_top_left,#bfe6fb_0%,#dcf1fd_45%,#eef9ff_100%)] p-4">
           <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
             <Link to="/live" className="rounded-full border border-blue-500/50 px-3 py-1.5 inline-flex items-center gap-1.5"><ArrowLeft className="h-4 w-4" />All matches</Link>
             <span className="flex items-center gap-3">
@@ -265,7 +265,7 @@ function MatchCentre({ matchId }) {
         <div className="flex gap-1 overflow-x-auto rounded-full border border-blue-900 bg-blue-950/50 p-1" role="tablist">
           {TABS.map((t) => (
             <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)}
-              className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold ${tab === t ? "bg-gradient-to-r from-blue-600 to-sky-500" : "text-slate-300"}`}>{t}</button>
+              className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold ${tab === t ? "bg-gradient-to-r from-blue-600 to-sky-500 text-white" : "text-slate-300"}`}>{t}</button>
           ))}
         </div>
 
@@ -367,7 +367,7 @@ function MatchCentre({ matchId }) {
             <>
               <div className="flex justify-between gap-2 text-sm font-bold">
                 <span className="text-cyan-300">{scoreboard.batting_team} {battingProb}%</span>
-                <span className="text-purple-300">{scoreboard.bowling_team} {100 - battingProb}%</span>
+                <span className="text-purple-700">{scoreboard.bowling_team} {100 - battingProb}%</span>
               </div>
               <div className="mt-1 flex h-2.5 overflow-hidden rounded-full bg-purple-500"><div className="bg-cyan-400 transition-all duration-500" style={{ width: `${battingProb}%` }} /></div>
               <p className="mt-2 text-[11px] text-slate-400">

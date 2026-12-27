@@ -30,7 +30,7 @@ export default function HomePage() {
 
   return (
     <div className="space-y-12">
-      <section className="relative overflow-hidden rounded-3xl border border-blue-700/60 bg-[radial-gradient(ellipse_at_top,#1d4ed8_0%,#0a1a45_40%,#040b22_80%)] px-5 py-14 sm:px-10 sm:py-24 text-center">
+      <section className="relative overflow-hidden rounded-3xl border border-blue-700/60 bg-[radial-gradient(ellipse_at_top,#bfe6fb_0%,#dcf1fd_45%,#eef9ff_85%)] px-5 py-14 sm:px-10 sm:py-24 text-center">
         <svg aria-hidden="true" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" className="absolute inset-0 h-full w-full opacity-40">
           <ellipse cx="400" cy="330" rx="430" ry="130" fill="#14532d" />
           <ellipse cx="400" cy="330" rx="330" ry="95" fill="none" stroke="#e2e8f0" strokeDasharray="6 8" />
