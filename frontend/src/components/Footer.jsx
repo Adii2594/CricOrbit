@@ -22,7 +22,7 @@ export default function Footer() {
           <Link to="/leaderboard" className="hover:text-brand-text transition font-medium">
             Leaderboard
           </Link>
-          <span className="text-ink-subtle">FastAPI • PostgreSQL • Redis • WebSockets</span>
+          <span className="text-ink-subtle">© 2026 Krikbuzz Live • Live Cricket &amp; Predictions</span>
         </div>
       </div>
     </footer>

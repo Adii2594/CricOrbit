@@ -65,7 +65,19 @@ export default function LeaderboardPanel({ entries = [], loading = false }) {
                         {getInitials(row.user_name)}
                       </div>
                       <div className="min-w-0">
-                        <p className="font-semibold text-ink truncate">{row.user_name}</p>
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <p className="font-semibold text-ink truncate">{row.user_name}</p>
+                          {row.rank === 1 && (
+                            <span className="rounded bg-amber-500/15 border border-amber-500/35 px-1.5 py-0.5 text-[9px] font-bold uppercase text-amber-400">
+                              Top Predictor
+                            </span>
+                          )}
+                          {row.accuracy_pct >= 50 && row.scored_predictions >= 2 && (
+                            <span className="rounded bg-sky-500/15 border border-sky-500/35 px-1.5 py-0.5 text-[9px] font-bold uppercase text-sky-400">
+                              Sharp
+                            </span>
+                          )}
+                        </div>
                         <p className="text-[10.5px] text-ink-subtle truncate">
                           {row.recent_points?.length > 0
                             ? `Recent: ${row.recent_points.map((p) => `+${p}`).join(", ")}`
