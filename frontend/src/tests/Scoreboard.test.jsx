@@ -1,4 +1,5 @@
 import { render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import Scoreboard from "../components/Scoreboard";
 
@@ -41,13 +42,15 @@ describe("Scoreboard", () => {
     };
 
     render(
-      <Scoreboard
-        match={match}
-        scoreboard={scoreboard}
-        lastBall={lastBall}
-        recentOvers={[{ innings: 1, over_number: 4, runs: 12, wickets: 0, balls: ["1", "4", "6", "1"] }]}
-        wsStatus="live"
-      />
+      <MemoryRouter>
+        <Scoreboard
+          match={match}
+          scoreboard={scoreboard}
+          lastBall={lastBall}
+          recentOvers={[{ innings: 1, over_number: 4, runs: 12, wickets: 0, balls: ["1", "4", "6", "1"] }]}
+          wsStatus="live"
+        />
+      </MemoryRouter>
     );
 
     expect(screen.getByTestId("scoreboard-score")).toHaveTextContent("48/2");

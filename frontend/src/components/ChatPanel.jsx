@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { MessageSquare, Send, ShieldAlert } from "lucide-react";
 import { matchApi } from "../api/client";
 import { useAuth } from "../context/AuthContext";
-import { formatTime } from "../utils/format";
+import { formatTime, getInitials } from "../utils/format";
 
 export default function ChatPanel({ matchId, messages = [], onMessageSent, loading = false }) {
   const { isAuthenticated } = useAuth();
@@ -14,9 +14,7 @@ export default function ChatPanel({ matchId, messages = [], onMessageSent, loadi
   const bottomRef = useRef(null);
 
   useEffect(() => {
-    // Scroll only the message list; scrollIntoView would also move the whole page.
-    const list = bottomRef.current?.parentElement;
-    if (list) list.scrollTop = list.scrollHeight;
+    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages.length]);
 
   const handleSend = async (e) => {
@@ -41,14 +39,14 @@ export default function ChatPanel({ matchId, messages = [], onMessageSent, loadi
   };
 
   return (
-    <div className="card-surface flex flex-col h-[460px]">
-      <div className="px-5 py-3.5 border-b border-navy-800 flex items-center justify-between">
+    <div id="section-chat" className="card-surface flex flex-col h-[430px] overflow-hidden">
+      <div className="px-5 py-3.5 border-b border-line flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <MessageSquare className="h-4 w-4 text-pitch-400" />
-          <h2 className="font-display font-bold text-base text-slate-50">Fan Chat</h2>
+          <MessageSquare className="h-4 w-4 text-sky-500" />
+          <h2 className="font-display font-bold text-base text-ink">Fan Chat</h2>
         </div>
-        <span className="text-[11px] text-slate-400">
-          AI Moderated • 5 msgs / 10s
+        <span className="rounded-full bg-inset border border-line px-2 py-0.5 text-[10px] font-semibold text-ink-muted">
+          AI Moderated • 5/10s
         </span>
       </div>
 
@@ -56,45 +54,52 @@ export default function ChatPanel({ matchId, messages = [], onMessageSent, loadi
         {loading ? (
           <div className="space-y-2">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="h-12 bg-navy-800/60 rounded-xl animate-pulse" />
+              <div key={i} className="h-12 bg-inset rounded-xl animate-pulse" />
             ))}
           </div>
         ) : messages.length === 0 ? (
-          <div className="h-full flex items-center justify-center text-sm text-slate-500 text-center px-4">
+          <div className="h-full flex items-center justify-center text-xs text-ink-muted text-center px-6">
             Be the first fan to drop a reaction for this match!
           </div>
         ) : (
           messages.map((msg) => (
             <div
               key={msg.id}
-              className="rounded-xl border border-navy-800/80 bg-navy-950/60 px-3.5 py-2.5 animate-slide-in"
+              className="flex items-start gap-2.5 rounded-xl border border-line bg-inset/60 px-3 py-2.5 animate-slide-in"
             >
-              <div className="flex items-center gap-2 text-xs">
-                <span className="font-semibold text-slate-100">{msg.user_name}</span>
-                {msg.user_role === "admin" && (
-                  <span className="rounded bg-amber-500/20 px-1.5 py-0.5 text-[9px] font-bold uppercase text-amber-300">
-                    Admin
-                  </span>
-                )}
-                <span className="ml-auto text-[10px] text-slate-500">
-                  {formatTime(msg.created_at)}
-                </span>
+              <div className="h-7 w-7 rounded-full bg-gradient-to-br from-sky-500 to-indigo-500 text-white text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                {getInitials(msg.user_name)}
               </div>
-              <p className="text-sm text-slate-300 mt-1 break-words">{msg.text}</p>
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center gap-1.5 text-xs">
+                  <span className="font-bold text-ink truncate">{msg.user_name}</span>
+                  {msg.user_role === "admin" && (
+                    <span className="rounded bg-amber-500/15 border border-amber-500/30 px-1.5 py-0.5 text-[9px] font-extrabold uppercase text-amber-600 dark:text-amber-300">
+                      Admin
+                    </span>
+                  )}
+                  <span className="ml-auto text-[10px] text-ink-subtle tabular-nums shrink-0">
+                    {formatTime(msg.created_at)}
+                  </span>
+                </div>
+                <p className="text-[13px] text-ink-secondary mt-0.5 break-words leading-snug">
+                  {msg.text}
+                </p>
+              </div>
             </div>
           ))
         )}
         <div ref={bottomRef} />
       </div>
 
-      <div className="p-3 border-t border-navy-800 space-y-2">
+      <div className="p-3 border-t border-line space-y-2 bg-elevated/40">
         {error && (
           <div
             role="alert"
-            className={`flex items-start gap-2 rounded-lg border px-3 py-2 text-xs ${
+            className={`flex items-start gap-2 rounded-xl border px-3 py-2 text-xs ${
               rateLimited
-                ? "border-amber-500/40 bg-amber-500/10 text-amber-300"
-                : "border-rose-500/40 bg-rose-500/10 text-rose-300"
+                ? "border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-300"
+                : "border-rose-500/40 bg-rose-500/10 text-rose-500 dark:text-rose-300"
             }`}
           >
             <ShieldAlert className="h-3.5 w-3.5 mt-0.5 shrink-0" />
@@ -123,9 +128,9 @@ export default function ChatPanel({ matchId, messages = [], onMessageSent, loadi
             </button>
           </form>
         ) : (
-          <div className="flex items-center justify-between text-xs text-slate-400 px-1">
+          <div className="flex items-center justify-between text-xs text-ink-muted px-1">
             <span>Sign in to join the live fan chat.</span>
-            <Link to="/login" className="text-pitch-400 font-semibold hover:underline">
+            <Link to="/login" className="text-brand-text font-bold hover:underline">
               Log in →
             </Link>
           </div>

@@ -31,10 +31,10 @@ export function ToastProvider({ children }) {
         {toasts.map((toast) => {
           const styles =
             toast.type === "success"
-              ? "border-pitch-500/60 bg-navy-900/95 text-pitch-400"
+              ? "border-brand/45 bg-surface text-brand-text"
               : toast.type === "error"
-              ? "border-rose-500/60 bg-navy-900/95 text-rose-300"
-              : "border-sky-500/60 bg-navy-900/95 text-sky-300";
+              ? "border-rose-500/45 bg-surface text-rose-500 dark:text-rose-300"
+              : "border-sky-500/45 bg-surface text-sky-600 dark:text-sky-300";
           const Icon =
             toast.type === "success"
               ? CheckCircle2
@@ -44,15 +44,13 @@ export function ToastProvider({ children }) {
           return (
             <div
               key={toast.id}
-              className={`pointer-events-auto flex items-start gap-3 rounded-xl border px-4 py-3 shadow-2xl animate-slide-in ${styles}`}
+              className={`pointer-events-auto flex items-start gap-3 rounded-2xl border px-4 py-3 shadow-elevated backdrop-blur-md animate-slide-in ${styles}`}
             >
               <Icon className="h-4 w-4 mt-0.5 shrink-0" />
-              <p className="text-sm text-slate-100 flex-1 leading-snug">
-                {toast.message}
-              </p>
+              <p className="text-sm text-ink flex-1 leading-snug">{toast.message}</p>
               <button
                 onClick={() => removeToast(toast.id)}
-                className="text-slate-400 hover:text-white transition"
+                className="text-ink-subtle hover:text-ink transition"
                 aria-label="Dismiss notification"
               >
                 <X className="h-4 w-4" />

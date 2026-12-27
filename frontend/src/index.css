@@ -2,32 +2,173 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  color-scheme: light;
+  --kb-canvas: 243 246 250;
+  --kb-rail: 255 255 255;
+  --kb-surface: 255 255 255;
+  --kb-elevated: 247 250 253;
+  --kb-inset: 238 243 249;
+  --kb-line: 221 229 239;
+  --kb-line-strong: 194 206 222;
+  --kb-ink: 13 21 38;
+  --kb-ink-secondary: 51 65 85;
+  --kb-ink-muted: 94 109 132;
+  --kb-ink-subtle: 134 148 168;
+  --kb-brand: 2 132 199;
+  --kb-brand-bright: 3 105 161;
+  --kb-brand-ink: 255 255 255;
+  --kb-brand-text: 3 105 161;
+  --kb-sky: 56 189 248;
+  --kb-gold: 217 119 6;
+  --kb-crimson: 225 29 72;
+  --kb-violet: 124 58 237;
+  --kb-shadow-card: 0 1px 2px rgba(13, 21, 38, 0.04), 0 8px 24px -14px rgba(13, 21, 38, 0.09);
+  --kb-shadow-elevated: 0 4px 12px -4px rgba(13, 21, 38, 0.08), 0 20px 40px -20px rgba(13, 21, 38, 0.14);
+  --kb-shadow-glow: 0 10px 26px -10px rgba(2, 132, 199, 0.42);
+  --kb-card-top-sheen: rgba(255, 255, 255, 0.9);
+  --kb-gauge-glow: none;
+  --kb-scrollbar-track: #eef3f9;
+  --kb-scrollbar-thumb: #c5d1e0;
+  --kb-scrollbar-thumb-hover: #9fb0c6;
+}
+
+.dark {
+  color-scheme: dark;
+  --kb-canvas: 7 11 18;
+  --kb-rail: 10 15 24;
+  --kb-surface: 14 21 33;
+  --kb-elevated: 19 28 43;
+  --kb-inset: 9 14 23;
+  --kb-line: 28 40 60;
+  --kb-line-strong: 44 61 88;
+  --kb-ink: 241 245 249;
+  --kb-ink-secondary: 203 213 225;
+  --kb-ink-muted: 148 163 184;
+  --kb-ink-subtle: 100 116 139;
+  --kb-brand: 56 189 248;
+  --kb-brand-bright: 125 211 252;
+  --kb-brand-ink: 6 18 32;
+  --kb-brand-text: 125 211 252;
+  --kb-sky: 56 189 248;
+  --kb-gold: 245 176 39;
+  --kb-crimson: 251 113 133;
+  --kb-violet: 167 139 250;
+  --kb-shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 10px 28px -18px rgba(0, 0, 0, 0.72);
+  --kb-shadow-elevated: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 24px 48px -20px rgba(0, 0, 0, 0.85);
+  --kb-shadow-glow: 0 12px 30px -10px rgba(56, 189, 248, 0.36);
+  --kb-card-top-sheen: rgba(255, 255, 255, 0.05);
+  --kb-gauge-glow: drop-shadow(0 0 6px rgba(16, 216, 138, 0.35));
+  --kb-scrollbar-track: #0a0f18;
+  --kb-scrollbar-thumb: #1c283c;
+  --kb-scrollbar-thumb-hover: #2d405e;
+}
+
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply bg-navy-950 text-slate-100 font-sans min-h-screen;
+    @apply bg-canvas text-ink font-sans min-h-screen transition-colors duration-200;
     background-image:
-      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(16, 185, 129, 0.12), transparent),
-      radial-gradient(ellipse 60% 40% at 95% 10%, rgba(56, 189, 248, 0.06), transparent);
+      radial-gradient(ellipse 75% 42% at 22% -10%, rgba(5, 150, 105, 0.08), transparent 65%),
+      radial-gradient(ellipse 60% 38% at 96% 4%, rgba(2, 132, 199, 0.06), transparent 60%),
+      radial-gradient(ellipse 40% 30% at 75% 95%, rgba(217, 119, 6, 0.04), transparent 70%);
+    background-attachment: fixed;
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(ellipse 75% 45% at 18% -12%, rgba(16, 216, 138, 0.1), transparent 62%),
+      radial-gradient(ellipse 55% 40% at 95% 2%, rgba(56, 189, 248, 0.08), transparent 60%),
+      radial-gradient(ellipse 45% 35% at 72% 100%, rgba(245, 176, 39, 0.045), transparent 68%);
+  }
+
+  select option {
+    background-color: rgb(var(--kb-surface));
+    color: rgb(var(--kb-ink));
   }
 }
 
 @layer components {
   .card-surface {
-    @apply bg-navy-900/90 border border-navy-700/70 rounded-2xl backdrop-blur-sm;
+    @apply bg-surface border border-line rounded-2xl shadow-card transition-colors duration-200;
   }
+
+  .card-interactive {
+    @apply card-surface hover:border-brand/45 hover:shadow-elevated transition-all duration-200;
+  }
+
+  .hero-arena {
+    @apply relative overflow-hidden rounded-3xl border border-line shadow-elevated transition-colors duration-200;
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(241, 249, 245, 0.96) 52%, rgba(238, 246, 254, 0.98) 100%);
+  }
+
+  .dark .hero-arena {
+    background:
+      radial-gradient(ellipse 70% 80% at 88% 15%, rgba(16, 216, 138, 0.16), transparent 60%),
+      radial-gradient(ellipse 55% 75% at 12% 85%, rgba(56, 189, 248, 0.12), transparent 62%),
+      linear-gradient(135deg, #0b1422 0%, #0d1828 48%, #0a171f 100%);
+  }
+
+  .sidebar-promo {
+    background:
+      radial-gradient(circle at 80% 10%, rgba(245, 176, 39, 0.18), transparent 55%),
+      linear-gradient(160deg, #effbf5 0%, #e7f4ff 100%);
+  }
+
+  .dark .sidebar-promo {
+    background:
+      radial-gradient(circle at 80% 8%, rgba(245, 176, 39, 0.18), transparent 52%),
+      linear-gradient(160deg, #102424 0%, #101b2f 100%);
+  }
+
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-pitch-500 px-4 py-2.5 text-sm font-semibold text-navy-950 transition hover:bg-pitch-400 focus:outline-none focus:ring-2 focus:ring-pitch-400/60 disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-brand-ink shadow-glow transition-all duration-150 hover:bg-brand-bright active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-brand/50 disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none;
   }
+
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-navy-600 bg-navy-800/80 px-4 py-2.5 text-sm font-semibold text-slate-100 transition hover:border-pitch-500/60 hover:bg-navy-700/80 focus:outline-none focus:ring-2 focus:ring-pitch-500/40 disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line-strong bg-elevated px-4 py-2.5 text-sm font-semibold text-ink transition-all duration-150 hover:border-brand/50 hover:bg-surface active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-brand/35 disabled:opacity-50 disabled:cursor-not-allowed;
   }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-ink-muted transition-colors hover:bg-elevated hover:text-ink;
+  }
+
   .input-field {
-    @apply w-full rounded-xl border border-navy-700 bg-navy-950/80 px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 transition focus:border-pitch-500 focus:outline-none focus:ring-2 focus:ring-pitch-500/30;
+    @apply w-full rounded-xl border border-line bg-inset px-3.5 py-2.5 text-sm text-ink placeholder-ink-subtle transition focus:border-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-brand/25;
+  }
+
+  .pill-tab {
+    @apply inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold whitespace-nowrap transition-all duration-150;
+  }
+
+  .pill-tab-active {
+    @apply bg-brand text-brand-ink shadow-glow;
+  }
+
+  .pill-tab-idle {
+    @apply text-ink-muted hover:text-ink hover:bg-elevated;
   }
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.pitch-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(16, 216, 138, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 216, 138, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+html:not(.dark) .pitch-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(5, 150, 105, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(5, 150, 105, 0.065) 1px, transparent 1px);
 }
 
 /* Custom subtle scrollbars */
@@ -36,27 +177,12 @@
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #eaf7fe;
+  background: var(--kb-scrollbar-track);
 }
 ::-webkit-scrollbar-thumb {
-  background: #a9d8f2;
+  background: var(--kb-scrollbar-thumb);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #7cc4ea;
-}
-
-/* Cricket ground delivery effects */
-.kb-ball { animation: kbBall 0.6s ease-in both; }
-.kb-ball-shot { animation: kbShot 1.4s ease-out both; }
-.kb-boundary { animation: kbRing 0.45s ease-in-out 0.9s 3 both; }
-.kb-wicket { opacity: 0; transform-origin: 200px 272px; animation: kbBurst 1.2s ease-out 0.55s both; }
-.kb-result { animation: kbFade 0.3s ease-out 0.7s both; }
-@keyframes kbBall { to { transform: translate(var(--end-x), var(--end-y)); } }
-@keyframes kbShot { 40% { transform: translate(0, var(--hit-y)); } to { transform: translate(var(--end-x), var(--end-y)); } }
-@keyframes kbRing { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
-@keyframes kbBurst { 0% { opacity: 0.9; transform: scale(0.2); } 100% { opacity: 0; transform: scale(2); } }
-@keyframes kbFade { from { opacity: 0; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) {
-  .kb-ball, .kb-ball-shot, .kb-boundary, .kb-wicket, .kb-result { animation-duration: 1ms; animation-delay: 0ms; animation-iteration-count: 1; }
+  background: var(--kb-scrollbar-thumb-hover);
 }
