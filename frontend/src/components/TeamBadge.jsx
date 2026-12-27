@@ -10,7 +10,7 @@ export default function TeamBadge({ shortCode, size = "md" }) {
 
   return (
     <div
-      className={`shrink-0 flex items-center justify-center font-display font-bold text-white shadow-inner bg-gradient-to-br ${teamColorGradient(
+      className={`shrink-0 flex items-center justify-center font-display font-bold text-slate-50 shadow-inner bg-gradient-to-br ${teamColorGradient(
         shortCode
       )} ${dims}`}
       aria-hidden="true"

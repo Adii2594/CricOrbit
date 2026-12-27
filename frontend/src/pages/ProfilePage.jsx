@@ -24,7 +24,7 @@ export default function ProfilePage() {
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-2xl font-display font-bold text-white">{data.name}</h1>
+            <h1 className="text-2xl font-display font-bold text-slate-50">{data.name}</h1>
             <span
               className={`rounded-full px-2.5 py-0.5 text-xs font-bold uppercase ${
                 data.role === "admin"
@@ -53,14 +53,14 @@ export default function ProfilePage() {
         ].map(({ icon: Icon, label, value, color }) => (
           <div key={label} className="card-surface p-4 text-center space-y-1.5">
             <Icon className={`h-5 w-5 mx-auto ${color}`} />
-            <p className="text-2xl font-display font-bold text-white tabular-nums">{value}</p>
+            <p className="text-2xl font-display font-bold text-slate-50 tabular-nums">{value}</p>
             <p className="text-xs text-slate-400">{label}</p>
           </div>
         ))}
       </div>
 
       <div className="card-surface p-6">
-        <h2 className="font-display font-bold text-base text-white">Prediction Accuracy</h2>
+        <h2 className="font-display font-bold text-base text-slate-50">Prediction Accuracy</h2>
         <div className="mt-3 flex items-center gap-4">
           <div className="flex-1 h-3 rounded-full bg-navy-800 overflow-hidden">
             <div

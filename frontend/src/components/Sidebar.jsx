@@ -23,8 +23,8 @@ export default function Sidebar() {
   const items = isAdmin ? [...base, ["/admin", "Admin", Shield]] : base;
   const active = (to) => (to === "/live" ? pathname === to || pathname.startsWith("/matches/") : pathname === to);
   return (
-    <aside className="lg:w-60 lg:min-h-screen shrink-0 bg-[#061231] border-b lg:border-b-0 lg:border-r border-blue-900/60 p-3 lg:p-4">
-      <Link to="/" className="flex items-center gap-2 text-xl font-extrabold leading-tight text-white">
+    <aside className="lg:w-60 lg:min-h-screen shrink-0 bg-[#eaf7fe] border-b lg:border-b-0 lg:border-r border-blue-900/60 p-3 lg:p-4">
+      <Link to="/" className="flex items-center gap-2 text-xl font-extrabold leading-tight text-slate-50">
         <Activity className="h-9 w-9 text-sky-400" />
         <span>Krikbuzz <br className="hidden lg:block" /><span className="text-cyan-400">Live</span></span>
       </Link>
@@ -38,7 +38,7 @@ export default function Sidebar() {
           </Link>
         ))}
       </nav>
-      <nav aria-label="Mobile" className="lg:hidden fixed inset-x-0 bottom-0 z-50 grid grid-cols-6 border-t border-blue-900 bg-[#061231] pb-[env(safe-area-inset-bottom)]">
+      <nav aria-label="Mobile" className="lg:hidden fixed inset-x-0 bottom-0 z-50 grid grid-cols-6 border-t border-blue-900 bg-[#eaf7fe] pb-[env(safe-area-inset-bottom)]">
         {TABS.map(([to, label, Icon]) => (
           <Link key={to} to={to} className={`flex flex-col items-center gap-0.5 py-2 text-[11px] ${active(to) ? "text-cyan-300" : "text-slate-400"}`}>
             <Icon className="h-5 w-5" />{label}

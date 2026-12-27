@@ -1,6 +1,7 @@
 from functools import lru_cache
 from typing import List
-from pydantic import field_validator
+import secrets
+from pydantic import AliasChoices, Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -22,18 +23,18 @@ class Settings(BaseSettings):
     )
 
     # JWT
-    JWT_SECRET_KEY: str = "krikbuzz-dev-secret-change-in-production-min-32-chars!"
+    JWT_SECRET_KEY: str = Field(default_factory=lambda: secrets.token_urlsafe(48), validation_alias=AliasChoices("JWT_SECRET_KEY", "JWT_SECRET"))
     JWT_ALGORITHM: str = "HS256"
     JWT_EXPIRE_MINUTES: int = 1440
 
     # Database (PostgreSQL default for production)
     DATABASE_URL: str = (
-        "postgresql+psycopg://krikbuzz:krikbuzz@localhost:5432/krikbuzz_live"
+        "sqlite:///./krikbuzz.db"
     )
 
     # Redis
     REDIS_URL: str = "redis://localhost:6379/0"
-    REDIS_ALLOW_FALLBACK: bool = False
+    REDIS_ALLOW_FALLBACK: bool = True
 
     # Simulator
     SIMULATOR_AUTO_START: bool = False
@@ -75,7 +76,7 @@ class Settings(BaseSettings):
 def get_settings() -> Settings:
     loaded = Settings()
     if loaded.ENVIRONMENT == "production" and (
-        "dev-secret" in loaded.JWT_SECRET_KEY or "replace-with" in loaded.JWT_SECRET_KEY
+        len(loaded.JWT_SECRET_KEY) < 32 or "dev-secret" in loaded.JWT_SECRET_KEY or "replace-with" in loaded.JWT_SECRET_KEY
     ):
         raise RuntimeError("Set a strong JWT_SECRET_KEY before running in production")
     return loaded

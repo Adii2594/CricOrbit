@@ -2,7 +2,7 @@ import { battingCard, bowlingCard, partnerships, ballTotal } from "../../utils/m
 
 export function Card({ title, children }) {
   return (
-    <section className="rounded-2xl border border-blue-900/70 bg-[#08163a] p-3 sm:p-4">
+    <section className="rounded-2xl border border-blue-900/70 bg-[#eaf7fe] p-3 sm:p-4">
       <h3 className="mb-2 font-bold">{title}</h3>
       {children}
     </section>

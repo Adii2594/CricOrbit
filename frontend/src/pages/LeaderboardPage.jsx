@@ -34,7 +34,7 @@ export default function LeaderboardPage() {
     <div className="max-w-4xl mx-auto space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-display font-bold text-white flex items-center gap-2.5">
+          <h1 className="text-2xl font-display font-bold text-slate-50 flex items-center gap-2.5">
             <Trophy className="h-6 w-6 text-amber-400" />
             Live Prediction Leaderboard
           </h1>

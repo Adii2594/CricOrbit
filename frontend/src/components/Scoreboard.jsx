@@ -54,7 +54,7 @@ export default function Scoreboard({
                 {match.format} ({match.overs_limit} ov)
               </span>
             </div>
-            <h1 className="text-lg sm:text-xl font-display font-bold text-white mt-1.5">
+            <h1 className="text-lg sm:text-xl font-display font-bold text-slate-50 mt-1.5">
               {match.title}
             </h1>
             {match.venue && (
@@ -86,7 +86,7 @@ export default function Scoreboard({
               <div className="flex items-baseline gap-3 mt-0.5">
                 <span
                   data-testid="scoreboard-score"
-                  className="text-4xl sm:text-5xl font-display font-bold text-white tabular-nums tracking-tight"
+                  className="text-4xl sm:text-5xl font-display font-bold text-slate-50 tabular-nums tracking-tight"
                 >
                   {scoreboard?.total_runs ?? 0}/{scoreboard?.total_wickets ?? 0}
                 </span>
@@ -120,7 +120,7 @@ export default function Scoreboard({
               <p className="text-[10px] uppercase tracking-wider text-slate-400">CRR</p>
               <p
                 data-testid="scoreboard-crr"
-                className="font-mono text-base font-bold text-white tabular-nums mt-0.5"
+                className="font-mono text-base font-bold text-slate-50 tabular-nums mt-0.5"
               >
                 {Number(scoreboard?.run_rate ?? 0).toFixed(2)}
               </p>

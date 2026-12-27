@@ -22,7 +22,7 @@ export default function CommentaryFeed({ balls = [], limit }) {
   if (limit) overs = overs.slice(0, limit);
 
   return (
-    <section className="rounded-2xl border border-blue-900/70 bg-[#08163a] p-3 sm:p-4">
+    <section className="rounded-2xl border border-blue-900/70 bg-[#eaf7fe] p-3 sm:p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="font-bold">{limit ? "Latest commentary" : "Ball-by-ball commentary"}</h3>
         {!limit && (

@@ -42,7 +42,7 @@ export default function LoginPage() {
           <div className="h-11 w-11 rounded-2xl bg-pitch-500/15 border border-pitch-500/40 flex items-center justify-center mx-auto">
             <Activity className="h-5 w-5 text-pitch-400" />
           </div>
-          <h1 className="text-2xl font-display font-bold text-white">
+          <h1 className="text-2xl font-display font-bold text-slate-50">
             Sign in to Krikbuzz Live
           </h1>
           <p className="text-sm text-slate-400">
@@ -97,6 +97,8 @@ export default function LoginPage() {
             {submitting ? "Signing in…" : "Log in"}
           </button>
         </form>
+
+        <Link to="/live" className="btn-secondary w-full">Watch as guest, no sign up</Link>
 
         <p className="text-center text-xs text-slate-400">
           Don&apos;t have an account?{" "}

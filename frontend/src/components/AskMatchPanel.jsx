@@ -44,7 +44,7 @@ export default function AskMatchPanel({ matchId }) {
   return (
     <div className="card-surface p-5 space-y-4">
       <div>
-        <h2 className="font-display font-bold text-base text-white flex items-center gap-2">
+        <h2 className="font-display font-bold text-base text-slate-50 flex items-center gap-2">
           <Sparkles className="h-4 w-4 text-pitch-400" />
           Ask the Match
         </h2>

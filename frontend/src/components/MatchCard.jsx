@@ -55,7 +55,7 @@ export default function MatchCard({ match }) {
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <TeamBadge shortCode={match.team_a_short} size="sm" />
-            <span className="font-semibold text-white truncate">{match.team_a}</span>
+            <span className="font-semibold text-slate-50 truncate">{match.team_a}</span>
           </div>
           <span className="font-mono text-sm font-bold text-slate-100 tabular-nums shrink-0">
             {scoreA || "—"}
@@ -65,7 +65,7 @@ export default function MatchCard({ match }) {
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <TeamBadge shortCode={match.team_b_short} size="sm" />
-            <span className="font-semibold text-white truncate">{match.team_b}</span>
+            <span className="font-semibold text-slate-50 truncate">{match.team_b}</span>
           </div>
           <span className="font-mono text-sm font-bold text-slate-100 tabular-nums shrink-0">
             {scoreB || "—"}

@@ -45,7 +45,7 @@ export default function ChatPanel({ matchId, messages = [], onMessageSent, loadi
       <div className="px-5 py-3.5 border-b border-navy-800 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <MessageSquare className="h-4 w-4 text-pitch-400" />
-          <h2 className="font-display font-bold text-base text-white">Fan Chat</h2>
+          <h2 className="font-display font-bold text-base text-slate-50">Fan Chat</h2>
         </div>
         <span className="text-[11px] text-slate-400">
           AI Moderated • 5 msgs / 10s

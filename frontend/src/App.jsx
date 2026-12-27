@@ -11,17 +11,19 @@ import AdminDashboardPage from "./pages/AdminDashboardPage";
 import LiveMatchesPage from "./pages/LiveMatchesPage";
 import { AskPage, ChatPage, PredictionsPage } from "./pages/FeaturePages";
 import InfoPage from "./pages/InfoPage";
+import LiveMiniPlayer from "./components/LiveMiniPlayer";
+import GuessTheBall from "./components/GuessTheBall";
 import Footer from "./components/Footer";
 
 export default function App() {
   return (
-    <div className="min-h-screen flex flex-col lg:flex-row bg-[#040b22]">
+    <div className="min-h-screen flex flex-col lg:flex-row bg-[#eaf7fe]">
       <Sidebar />
       <div className="flex-1 min-w-0">
       <TopBar />
       <main className="flex-1 w-full px-4 pb-6">
         <Routes>
-          <Route path="/" element={<HomePage />} />
+          <Route path="/" element={<><HomePage /><GuessTheBall /></>} />
           <Route path="/live" element={<LiveMatchesPage />} />
           <Route path="/predictions" element={<PredictionsPage />} />
           <Route path="/chat" element={<ChatPage />} />
@@ -53,6 +55,7 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
+      <LiveMiniPlayer />
       </div>
     </div>
   );

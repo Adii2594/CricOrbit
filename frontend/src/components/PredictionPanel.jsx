@@ -70,7 +70,7 @@ export default function PredictionPanel({ matchId, refreshTrigger = 0 }) {
     <div className="card-surface p-5 space-y-5">
       <div className="flex items-start justify-between gap-2">
         <div>
-          <h2 className="font-display font-bold text-base text-white flex items-center gap-2">
+          <h2 className="font-display font-bold text-base text-slate-50 flex items-center gap-2">
             <Target className="h-4 w-4 text-pitch-400" />
             Next-Over Predictions
           </h2>
@@ -137,7 +137,7 @@ export default function PredictionPanel({ matchId, refreshTrigger = 0 }) {
                     onClick={() => setSelectedBucket(b.id)}
                     className={`rounded-xl border p-3 text-center transition ${
                       active
-                        ? "border-pitch-500 bg-pitch-500/20 text-white shadow-lg shadow-pitch-500/10"
+                        ? "border-pitch-500 bg-pitch-500/20 text-slate-50 shadow-lg shadow-pitch-500/10"
                         : "border-navy-700 bg-navy-950/60 text-slate-300 hover:border-navy-500"
                     }`}
                   >

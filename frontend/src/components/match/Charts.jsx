@@ -3,7 +3,7 @@ const W = 340, H = 170, L = 30, B = 22, T = 10, R = 8;
 
 function Frame({ title, legend, max, overs, children }) {
   return (
-    <figure className="rounded-2xl border border-blue-900/70 bg-[#08163a] p-3">
+    <figure className="rounded-2xl border border-blue-900/70 bg-[#eaf7fe] p-3">
       <figcaption className="mb-1 flex flex-wrap items-center justify-between gap-2 text-sm font-bold">
         {title}
         <span className="flex gap-3 text-xs font-normal text-slate-300">

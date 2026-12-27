@@ -6,7 +6,7 @@ export default function LeaderboardPanel({ entries = [], loading = false }) {
       <div className="px-5 py-3.5 border-b border-navy-800 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Trophy className="h-4 w-4 text-amber-400" />
-          <h2 className="font-display font-bold text-base text-white">
+          <h2 className="font-display font-bold text-base text-slate-50">
             Prediction Leaderboard
           </h2>
         </div>

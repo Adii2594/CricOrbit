@@ -81,7 +81,7 @@ export default function HomePage() {
         <h2 className="mb-4 text-xl font-bold">Platform features</h2>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {FEATURES.map(([Icon, title, text, to]) => (
-            <Link key={title} to={to} className="rounded-2xl border border-blue-900/70 bg-[#08163a] p-5 transition hover:-translate-y-0.5 hover:border-cyan-400/60">
+            <Link key={title} to={to} className="rounded-2xl border border-blue-900/70 bg-[#eaf7fe] p-5 transition hover:-translate-y-0.5 hover:border-cyan-400/60">
               <Icon className="h-6 w-6 text-cyan-300" />
               <h3 className="mt-3 font-bold">{title}</h3>
               <p className="mt-1 text-sm text-slate-400">{text}</p>
@@ -90,7 +90,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="rounded-2xl border border-blue-900/70 bg-[#08163a] p-5">
+      <section className="rounded-2xl border border-blue-900/70 bg-[#eaf7fe] p-5">
         <h2 className="flex items-center gap-2 text-xl font-bold"><Trophy className="h-5 w-5 text-amber-400" />Leaderboard</h2>
         {boardMatch && <p className="text-xs text-slate-400">{boardMatch.title}</p>}
         {leaders.length === 0 ? <p className="mt-3 text-sm text-slate-400">No points yet for this match. Make a prediction to appear here.</p> : (

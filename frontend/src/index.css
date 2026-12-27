@@ -36,14 +36,14 @@
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0a1120;
+  background: #eaf7fe;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e2e4d;
+  background: #a9d8f2;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #2a3f66;
+  background: #7cc4ea;
 }
 
 /* Cricket ground delivery effects */

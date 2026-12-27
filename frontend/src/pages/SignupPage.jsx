@@ -55,7 +55,7 @@ export default function SignupPage() {
           <div className="h-11 w-11 rounded-2xl bg-pitch-500/15 border border-pitch-500/40 flex items-center justify-center mx-auto">
             <Activity className="h-5 w-5 text-pitch-400" />
           </div>
-          <h1 className="text-2xl font-display font-bold text-white">
+          <h1 className="text-2xl font-display font-bold text-slate-50">
             Create Fan Account
           </h1>
           <p className="text-sm text-slate-400">

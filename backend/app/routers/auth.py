@@ -1,8 +1,10 @@
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 
+from app.core.config import settings
 from app.core.database import get_db
+from app.core.rate_limit import auth_limit
 from app.core.security import (
     create_access_token,
     get_current_user,
@@ -19,10 +21,15 @@ from app.schemas.auth import (
     UserResponse,
 )
 
+def throttle(request: Request):
+    if settings.ENVIRONMENT != "test":
+        auth_limit(request)
+
+
 router = APIRouter(prefix="/auth", tags=["Authentication"])
 
 
-@router.post("/signup", response_model=AuthResponse, status_code=status.HTTP_201_CREATED)
+@router.post("/signup", dependencies=[Depends(throttle)], response_model=AuthResponse, status_code=status.HTTP_201_CREATED)
 def signup(payload: SignupRequest, db: Session = Depends(get_db)):
     email = payload.email.strip().lower()
     existing = db.query(User).filter(User.email == email).first()
@@ -46,7 +53,7 @@ def signup(payload: SignupRequest, db: Session = Depends(get_db)):
     return AuthResponse(access_token=token, user=UserResponse.model_validate(user))
 
 
-@router.post("/login", response_model=AuthResponse)
+@router.post("/login", dependencies=[Depends(throttle)], response_model=AuthResponse)
 def login(payload: LoginRequest, db: Session = Depends(get_db)):
     email = payload.email.strip().lower()
     user = db.query(User).filter(User.email == email).first()

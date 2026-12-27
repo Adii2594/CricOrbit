@@ -97,7 +97,7 @@ export default function AdminDashboardPage() {
     <div className="space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-display font-bold text-white flex items-center gap-2.5">
+          <h1 className="text-2xl font-display font-bold text-slate-50 flex items-center gap-2.5">
             <Shield className="h-6 w-6 text-amber-400" />
             Admin Control Centre
           </h1>
@@ -132,7 +132,7 @@ export default function AdminDashboardPage() {
           <div key={label} className="card-surface p-5 flex items-center justify-between">
             <div>
               <p className="text-xs text-slate-400">{label}</p>
-              <p className="text-3xl font-display font-bold text-white tabular-nums mt-1">
+              <p className="text-3xl font-display font-bold text-slate-50 tabular-nums mt-1">
                 {value}
               </p>
             </div>
@@ -144,7 +144,7 @@ export default function AdminDashboardPage() {
       {/* Matches & Simulator Management */}
       <section className="card-surface overflow-hidden">
         <div className="px-5 py-4 border-b border-navy-800">
-          <h2 className="font-display font-bold text-base text-white">
+          <h2 className="font-display font-bold text-base text-slate-50">
             Match & Simulator Management
           </h2>
         </div>
@@ -165,7 +165,7 @@ export default function AdminDashboardPage() {
                 return (
                   <tr key={m.id} className="hover:bg-navy-800/20">
                     <td className="py-3 px-4">
-                      <Link to={`/matches/${m.id}`} className="font-semibold text-white hover:text-pitch-400">
+                      <Link to={`/matches/${m.id}`} className="font-semibold text-slate-50 hover:text-pitch-400">
                         {m.title}
                       </Link>
                       <p className="text-[11px] font-mono text-slate-500">
@@ -239,7 +239,7 @@ export default function AdminDashboardPage() {
       {/* User Management */}
       <section className="card-surface overflow-hidden">
         <div className="px-5 py-4 border-b border-navy-800">
-          <h2 className="font-display font-bold text-base text-white">User Management</h2>
+          <h2 className="font-display font-bold text-base text-slate-50">User Management</h2>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
@@ -254,7 +254,7 @@ export default function AdminDashboardPage() {
             <tbody className="divide-y divide-navy-800/60">
               {users.map((u) => (
                 <tr key={u.id}>
-                  <td className="py-2.5 px-4 font-medium text-white">{u.name}</td>
+                  <td className="py-2.5 px-4 font-medium text-slate-50">{u.name}</td>
                   <td className="py-2.5 px-4 text-slate-400">{u.email}</td>
                   <td className="py-2.5 px-3">
                     <span
