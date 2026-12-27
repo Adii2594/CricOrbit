@@ -70,7 +70,7 @@ export default function LoginPage() {
             </div>
           </div>
           <p className="relative z-10 text-[11px] text-ink-subtle pt-6">
-            Krikbuzz Live • Real-Time Cricket Centre
+            CricOrbit • Every Ball. Every Fan. Every Moment.
           </p>
         </div>
 
@@ -81,7 +81,7 @@ export default function LoginPage() {
               <BrandLogo />
             </div>
             <h1 className="text-2xl font-display font-extrabold text-ink">
-              Sign in to Krikbuzz Live
+              Sign in to CricOrbit
             </h1>
             <p className="text-sm text-ink-muted">
               Predict overs, join live chat, and track your leaderboard rank.
@@ -102,7 +102,7 @@ export default function LoginPage() {
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="fan@krikbuzz.live"
+                placeholder="fan@cricorbit.live"
                 className="input-field"
                 required
               />

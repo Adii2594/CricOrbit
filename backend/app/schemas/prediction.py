@@ -1,6 +1,6 @@
 from datetime import datetime
 from typing import List, Literal, Optional
-from pydantic import AliasChoices, BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict
 
 
 PredictionBucket = Literal["0-5", "6-10", "11+"]
@@ -8,8 +8,7 @@ PredictionBucket = Literal["0-5", "6-10", "11+"]
 
 class PredictionCreateRequest(BaseModel):
     innings: int
-    # The assignment body uses "over"; the frontend sends "over_number".
-    over_number: int = Field(validation_alias=AliasChoices("over", "over_number"))
+    over_number: int
     bucket: PredictionBucket
 
 

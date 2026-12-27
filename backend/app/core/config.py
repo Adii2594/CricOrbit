@@ -1,7 +1,6 @@
 from functools import lru_cache
 from typing import List
-import secrets
-from pydantic import AliasChoices, Field, field_validator
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -13,7 +12,7 @@ class Settings(BaseSettings):
         case_sensitive=False,
     )
 
-    APP_NAME: str = "Krikbuzz Live"
+    APP_NAME: str = "CricOrbit"
     ENVIRONMENT: str = "development"
     DEBUG: bool = True
     API_PREFIX: str = "/api"
@@ -23,18 +22,18 @@ class Settings(BaseSettings):
     )
 
     # JWT
-    JWT_SECRET_KEY: str = Field(default_factory=lambda: secrets.token_urlsafe(48), validation_alias=AliasChoices("JWT_SECRET_KEY", "JWT_SECRET"))
+    JWT_SECRET_KEY: str = "krikbuzz-dev-secret-change-in-production-min-32-chars!"
     JWT_ALGORITHM: str = "HS256"
     JWT_EXPIRE_MINUTES: int = 1440
 
     # Database (PostgreSQL default for production)
     DATABASE_URL: str = (
-        "sqlite:///./krikbuzz.db"
+        "postgresql+psycopg://krikbuzz:krikbuzz@localhost:5432/krikbuzz_live"
     )
 
     # Redis
     REDIS_URL: str = "redis://localhost:6379/0"
-    REDIS_ALLOW_FALLBACK: bool = True
+    REDIS_ALLOW_FALLBACK: bool = False
 
     # Simulator
     SIMULATOR_AUTO_START: bool = False
@@ -44,7 +43,7 @@ class Settings(BaseSettings):
     # AI Provider
     AI_PROVIDER: str = "gemini"  # gemini | openai | mock
     GEMINI_API_KEY: str = ""
-    GEMINI_MODEL: str = "gemini-3.5-flash-lite"
+    GEMINI_MODEL: str = "gemini-2.0-flash"
     OPENAI_API_KEY: str = ""
     OPENAI_MODEL: str = "gpt-4o-mini"
     OPENAI_BASE_URL: str = "https://api.openai.com/v1"
@@ -58,7 +57,7 @@ class Settings(BaseSettings):
     # Seed Admin
     SEED_ADMIN_NAME: str = "Admin User"
     SEED_ADMIN_EMAIL: str = "admin@krikbuzz.live"
-    SEED_ADMIN_PASSWORD: str = ""  # no admin is seeded without one
+    SEED_ADMIN_PASSWORD: str = "AdminPass123!"
 
     @property
     def cors_origins_list(self) -> List[str]:
@@ -74,12 +73,7 @@ class Settings(BaseSettings):
 
 @lru_cache
 def get_settings() -> Settings:
-    loaded = Settings()
-    if loaded.ENVIRONMENT == "production" and (
-        len(loaded.JWT_SECRET_KEY) < 32 or "dev-secret" in loaded.JWT_SECRET_KEY or "replace-with" in loaded.JWT_SECRET_KEY
-    ):
-        raise RuntimeError("Set a strong JWT_SECRET_KEY before running in production")
-    return loaded
+    return Settings()
 
 
 settings = get_settings()

@@ -40,7 +40,7 @@ export default function SignupPage() {
     setSubmitting(true);
     try {
       const user = await signup(name.trim(), email.trim(), password);
-      showToast(`Welcome to Krikbuzz Live, ${user.name}!`, "success");
+      showToast(`Welcome to CricOrbit, ${user.name}!`, "success");
       navigate("/matches/demo", { replace: true });
     } catch (err) {
       setError(err.userMessage || "Could not create account.");

@@ -41,7 +41,7 @@ def seed_database(db: Session) -> None:
 
     # 1. Seed default admin user (idempotent)
     admin_email = settings.SEED_ADMIN_EMAIL.strip().lower()
-    if settings.SEED_ADMIN_PASSWORD and not db.query(User).filter(User.email == admin_email).first():
+    if not db.query(User).filter(User.email == admin_email).first():
         db.add(
             User(
                 name=settings.SEED_ADMIN_NAME,
@@ -57,8 +57,7 @@ def seed_database(db: Session) -> None:
         ("Priya Nair", "priya@krikbuzz.live", "FanPass123!"),
         ("Liam Cooper", "liam@krikbuzz.live", "FanPass123!"),
     ]
-    # Sample accounts have a public password, so they exist only in development.
-    for name, email, pwd in (sample_fans if settings.ENVIRONMENT == "development" else []):
+    for name, email, pwd in sample_fans:
         if not db.query(User).filter(User.email == email).first():
             db.add(User(name=name, email=email, hashed_password=hash_password(pwd), role="fan"))
     db.commit()

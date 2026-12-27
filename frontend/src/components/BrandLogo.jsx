@@ -37,7 +37,7 @@ export default function BrandLogo({ compact = false }) {
         <div className="leading-tight min-w-0">
           <div className="flex items-center gap-1.5">
             <span className="font-display font-extrabold text-[19px] tracking-tight text-ink">
-              Krikbuzz
+              CricOrbit
             </span>
           </div>
           <div className="flex items-center gap-1.5 -mt-0.5">

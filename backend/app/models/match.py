@@ -45,8 +45,6 @@ class Match(Base):
     toss_info = Column(String(255), nullable=True)
     result_text = Column(String(255), nullable=True)
     is_demo = Column(Boolean, nullable=False, default=False)
-    # Highest ball seq used before the last replay, so seq never restarts.
-    last_seq = Column(Integer, nullable=False, default=0, server_default="0")
     team_a_players = Column(JSON, nullable=False, default=list)
     team_b_players = Column(JSON, nullable=False, default=list)
     start_time = Column(DateTime(timezone=True), nullable=True)

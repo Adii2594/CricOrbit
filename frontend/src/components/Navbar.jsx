@@ -35,14 +35,14 @@ export default function Navbar() {
         <Link
           to="/"
           className="flex items-center gap-2.5 group shrink-0"
-          aria-label="Krikbuzz Live Home"
+          aria-label="CricOrbit Home"
         >
           <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-pitch-400 to-emerald-600 flex items-center justify-center shadow-lg shadow-pitch-500/20">
             <Activity className="h-5 w-5 text-navy-950 stroke-[2.5]" />
           </div>
           <div className="leading-none">
             <span className="font-display font-bold text-lg tracking-tight text-white">
-              Krikbuzz
+              CricOrbit
             </span>
             <span className="ml-1.5 rounded bg-pitch-500/20 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-pitch-400">
               Live

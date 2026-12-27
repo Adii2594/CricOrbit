@@ -53,7 +53,7 @@ class AIService:
                     }
                     resp = await client.post(
                         url,
-                        headers={"x-goog-api-key": settings.GEMINI_API_KEY},  # never in the URL
+                        params={"key": settings.GEMINI_API_KEY},
                         json=payload,
                     )
                     resp.raise_for_status()

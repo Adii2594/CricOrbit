@@ -8,8 +8,8 @@ export default function Footer() {
         <div className="flex items-center gap-3">
           <BrandLogo compact />
           <div>
-            <span className="font-display font-bold text-ink">Krikbuzz Live</span>
-            <span className="ml-2 text-ink-subtle">• Real-Time Cricket Match Centre</span>
+            <span className="font-display font-bold text-ink">CricOrbit</span>
+            <span className="ml-2 text-ink-subtle">• Every Ball. Every Fan. Every Moment.</span>
           </div>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-5">
@@ -22,7 +22,7 @@ export default function Footer() {
           <Link to="/leaderboard" className="hover:text-brand-text transition font-medium">
             Leaderboard
           </Link>
-          <span className="text-ink-subtle">© 2026 Krikbuzz Live • Live Cricket &amp; Predictions</span>
+          <span className="text-ink-subtle">© 2026 CricOrbit • Live Cricket &amp; Predictions</span>
         </div>
       </div>
     </footer>

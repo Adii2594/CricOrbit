@@ -71,8 +71,6 @@ def reset_match_data(db: Session, match_id: str) -> Match:
     if not match:
         raise ValueError(f"Match '{match_id}' not found.")
 
-    highest = db.query(func.max(Ball.seq)).filter(Ball.match_id == match_id).scalar()
-    match.last_seq = max(match.last_seq or 0, highest or 0)
     db.query(Ball).filter(Ball.match_id == match_id).delete(synchronize_session=False)
     db.query(OverScore).filter(OverScore.match_id == match_id).delete(synchronize_session=False)
     db.query(Prediction).filter(Prediction.match_id == match_id).delete(synchronize_session=False)
@@ -204,7 +202,7 @@ def record_delivery_sync(
             .filter(Ball.match_id == match.id)
             .scalar()
         )
-        next_seq = max(max_seq or 0, match.last_seq or 0) + 1
+        next_seq = (max_seq or 0) + 1
         ball = Ball(
             match_id=match.id,
             seq=next_seq,
@@ -542,6 +540,9 @@ class MatchSimulatorManager:
                         auto_reset_on_complete=bool(match.is_demo),
                         trigger_ai_commentary=True,
                     )
+                    if result["match_completed"] and match.is_demo:
+                        # Pause briefly before looping demo match continuously
+                        await asyncio.sleep(min(interval * 2, 5.0))
                 except asyncio.CancelledError:
                     raise
                 except Exception as exc:

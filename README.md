@@ -1,4 +1,4 @@
-# Krikbuzz Live — Real-Time Cricket Match Centre
+# CricOrbit — Every Ball. Every Fan. Every Moment.
 
 A complete, production-ready full-stack real-time cricket web application built with **React + Vite + Tailwind CSS**, **Python FastAPI**, **PostgreSQL**, **Redis Pub/Sub**, **WebSockets**, **Alembic**, and configurable **AI (Gemini / OpenAI-compatible)** commentary, moderation, and grounded match Q&A.
 
