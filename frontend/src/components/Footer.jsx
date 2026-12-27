@@ -1,27 +1,21 @@
 import { Link } from "react-router-dom";
-import { Activity } from "lucide-react";
+
+const GROUPS = [
+  ["Features", [["/live", "Live Matches"], ["/predictions", "Predictions"], ["/leaderboard", "Leaderboard"], ["/chat", "Fan Chat"], ["/ask", "Ask the Match"]]],
+  ["Krikbuzz", [["/about", "About"], ["/contact", "Contact"], ["/privacy", "Privacy Policy"], ["/terms", "Terms and Conditions"]]],
+];
 
 export default function Footer() {
   return (
-    <footer className="border-t border-navy-800/80 bg-navy-950/60 mt-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-        <div className="flex items-center gap-2">
-          <Activity className="h-4 w-4 text-pitch-500" />
-          <span className="font-semibold text-slate-300">Krikbuzz Live</span>
-          <span>• Real-Time Cricket Match Centre</span>
-        </div>
-        <div className="flex items-center gap-5">
-          <Link to="/" className="hover:text-pitch-400 transition">
-            Matches
-          </Link>
-          <Link to="/matches/demo" className="hover:text-pitch-400 transition">
-            Live Centre
-          </Link>
-          <Link to="/leaderboard" className="hover:text-pitch-400 transition">
-            Leaderboard
-          </Link>
-          <span>FastAPI • PostgreSQL • Redis • WebSockets</span>
-        </div>
+    <footer className="mt-12 border-t border-blue-900/60 px-4 py-8 pb-24 lg:pb-8 text-sm text-slate-400">
+      <div className="grid gap-6 sm:grid-cols-3">
+        <p><b className="block text-base text-white">Krikbuzz <span className="text-cyan-400">Live</span></b>Every ball. Every moment. Every fan.</p>
+        {GROUPS.map(([title, links]) => (
+          <nav key={title} aria-label={title}>
+            <b className="text-slate-200">{title}</b>
+            <ul className="mt-2 space-y-1">{links.map(([to, label]) => <li key={to}><Link to={to} className="hover:text-cyan-300">{label}</Link></li>)}</ul>
+          </nav>
+        ))}
       </div>
     </footer>
   );

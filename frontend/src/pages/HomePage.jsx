@@ -1,269 +1,128 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import {
-  Activity,
-  ArrowRight,
-  MessageSquare,
-  Sparkles,
-  Target,
-  Trophy,
-  Zap,
-} from "lucide-react";
+import { Activity, BarChart3, MessageSquare, PlayCircle, Sparkles, Target, Trophy } from "lucide-react";
 import { matchApi } from "../api/client";
 import MatchCard from "../components/MatchCard";
-import TeamBadge from "../components/TeamBadge";
 import { MatchCardSkeleton } from "../components/Skeletons";
+import { useMatches } from "../hooks/useMatches";
+import { formatDateTime } from "../utils/format";
+
+const FEATURES = [
+  [Activity, "Live Match Centre", "Scores, scorecards and commentary as each ball is bowled.", "/live"],
+  [PlayCircle, "Interactive Ground", "Watch each delivery on a fullscreen ground view.", "/matches/demo"],
+  [Target, "Match Predictions", "Call the next over and earn points.", "/predictions"],
+  [BarChart3, "Advanced Analytics", "Run rates, overs, partnerships and win estimates.", "/matches/demo"],
+  [MessageSquare, "Fan Community", "Talk through the match in a moderated room.", "/chat"],
+  [Sparkles, "AI Match Assistant", "Ask questions answered from match data.", "/ask"],
+];
 
 export default function HomePage() {
-  const [matches, setMatches] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const { matches, loading, error } = useMatches();
+  const live = matches.filter((m) => m.status === "live");
+  const upcoming = matches.filter((m) => m.status === "upcoming");
+  const boardMatch = live[0] || matches[0];
+  const [leaders, setLeaders] = useState([]);
 
   useEffect(() => {
-    let active = true;
-    matchApi
-      .list()
-      .then((data) => {
-        if (active) setMatches(data);
-      })
-      .catch((err) => {
-        if (active) setError(err.userMessage || "Failed to load matches.");
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  const liveMatches = matches.filter((m) => m.status === "live");
-  const upcomingMatches = matches.filter((m) => m.status === "upcoming");
-  const completedMatches = matches.filter((m) => m.status === "completed");
-  const featured = liveMatches[0] || matches[0];
-  const featuredInn = featured?.innings_scores?.find(
-    (i) => i.innings_number === featured.current_innings
-  );
+    if (!boardMatch?.id) return;
+    matchApi.leaderboard(boardMatch.id).then((r) => setLeaders((r.entries || []).slice(0, 5))).catch(() => {});
+  }, [boardMatch?.id]);
 
   return (
-    <div className="space-y-10">
-      {/* Hero / Featured Live Match */}
-      <section className="relative overflow-hidden rounded-3xl border border-navy-700/70 bg-gradient-to-br from-navy-900 via-navy-900 to-navy-950 p-6 sm:p-10 shadow-2xl">
-        <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-pitch-500/10 blur-3xl pointer-events-none" />
-        <div className="absolute -left-20 -bottom-20 h-60 w-60 rounded-full bg-sky-500/10 blur-3xl pointer-events-none" />
-
-        <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-7 space-y-5">
-            <div className="inline-flex items-center gap-2 rounded-full border border-pitch-500/30 bg-pitch-500/10 px-3 py-1 text-xs font-semibold text-pitch-400">
-              <Zap className="h-3.5 w-3.5" />
-              Sub-Second Real-Time Cricket Match Centre
-            </div>
-            <h1 className="text-3xl sm:text-5xl font-display font-bold text-white tracking-tight leading-tight">
-              Every ball, every over,{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-pitch-400 to-sky-400">
-                streamed live.
-              </span>
-            </h1>
-            <p className="text-slate-300 text-sm sm:text-base max-w-xl leading-relaxed">
-              Follow ball-by-ball WebSocket updates backed by Redis Pub/Sub and
-              PostgreSQL. Predict upcoming overs, compete on the live leaderboard,
-              chat with fans under AI moderation, and ask grounded questions directly
-              from match data.
-            </p>
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <Link
-                to={`/matches/${featured?.id || "demo"}`}
-                className="btn-primary !px-5 !py-3 text-sm shadow-lg shadow-pitch-500/20"
-              >
-                <Activity className="h-4 w-4" />
-                Enter Live Match Centre
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link to="/signup" className="btn-secondary !px-5 !py-3 text-sm">
-                Create Free Account
-              </Link>
-            </div>
-          </div>
-
-          {/* Featured Match Spotlight Card */}
-          <div className="lg:col-span-5">
-            {loading ? (
-              <MatchCardSkeleton />
-            ) : featured ? (
-              <Link
-                to={`/matches/${featured.id}`}
-                className="block rounded-2xl border border-pitch-500/40 bg-navy-950/90 p-6 space-y-5 hover:border-pitch-400 transition shadow-xl group"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                    Featured Match
-                  </span>
-                  {featured.status === "live" && (
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-500/20 border border-rose-500/40 px-2.5 py-0.5 text-[11px] font-bold uppercase text-rose-400">
-                      <span className="h-2 w-2 rounded-full bg-rose-500 animate-pulse-live" />
-                      Live Now
-                    </span>
-                  )}
-                </div>
-
-                <div className="flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <TeamBadge shortCode={featured.team_a_short} size="lg" />
-                    <div>
-                      <p className="font-display font-bold text-lg text-white">
-                        {featured.team_a_short}
-                      </p>
-                      <p className="text-xs text-slate-400">{featured.team_a}</p>
-                    </div>
-                  </div>
-                  <span className="text-xs font-mono text-slate-500">VS</span>
-                  <div className="flex items-center gap-3 text-right">
-                    <div>
-                      <p className="font-display font-bold text-lg text-white">
-                        {featured.team_b_short}
-                      </p>
-                      <p className="text-xs text-slate-400">{featured.team_b}</p>
-                    </div>
-                    <TeamBadge shortCode={featured.team_b_short} size="lg" />
-                  </div>
-                </div>
-
-                <div className="rounded-xl bg-navy-900 border border-navy-800 p-4 flex items-center justify-between">
-                  <div>
-                    <p className="text-[10px] uppercase tracking-wider text-slate-400">
-                      {featuredInn?.batting_team || featured.team_a} Score
-                    </p>
-                    <p className="text-3xl font-display font-bold text-white tabular-nums">
-                      {featuredInn?.total_runs ?? 0}/{featuredInn?.total_wickets ?? 0}
-                    </p>
-                  </div>
-                  <div className="text-right">
-                    <p className="font-mono text-sm font-bold text-pitch-400 tabular-nums">
-                      {featuredInn?.overs_display ?? "0.0"} ov
-                    </p>
-                    <p className="text-xs text-slate-400">
-                      CRR {Number(featuredInn?.run_rate ?? 0).toFixed(2)}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between text-xs font-semibold text-pitch-400">
-                  <span>Open Live Scorecard & Commentary</span>
-                  <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition" />
-                </div>
-              </Link>
-            ) : (
-              <div className="card-surface p-6 text-center text-sm text-slate-400">
-                No matches available yet.
-              </div>
-            )}
+    <div className="space-y-12">
+      <section className="relative overflow-hidden rounded-3xl border border-blue-700/60 bg-[radial-gradient(ellipse_at_top,#1d4ed8_0%,#0a1a45_40%,#040b22_80%)] px-5 py-14 sm:px-10 sm:py-24 text-center">
+        <svg aria-hidden="true" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" className="absolute inset-0 h-full w-full opacity-40">
+          <ellipse cx="400" cy="330" rx="430" ry="130" fill="#14532d" />
+          <ellipse cx="400" cy="330" rx="330" ry="95" fill="none" stroke="#e2e8f0" strokeDasharray="6 8" />
+          <path d="M378 215h44l22 85h-88z" fill="#c9a873" />
+          {[60, 740].map((x) => (
+            <g key={x} stroke="#93c5fd" strokeWidth="4">
+              <line x1={x} x2={x} y1="240" y2="60" />
+              <rect x={x - 28} y="36" width="56" height="26" rx="4" fill="#e0f2fe" />
+            </g>
+          ))}
+        </svg>
+        <div className="relative mx-auto max-w-2xl">
+          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">Every Ball. Every Moment. <span className="text-cyan-300">Every Fan.</span></h1>
+          <p className="mt-4 text-slate-200">Experience cricket like never before with real-time scores, match insights, predictions, and an interactive fan community.</p>
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <Link to="/live" className="rounded-full bg-sky-500 px-6 py-3 font-bold text-white hover:bg-sky-400">Explore Live Matches</Link>
+            <Link to="/predictions" className="rounded-full border border-blue-400/60 bg-blue-950/70 px-6 py-3 font-bold hover:border-cyan-300">Explore Predictions</Link>
           </div>
         </div>
       </section>
 
-      {error && (
-        <div
-          role="alert"
-          className="rounded-xl border border-rose-500/40 bg-rose-500/10 p-4 text-sm text-rose-300"
-        >
-          {error}
-        </div>
-      )}
+      {error && <p role="alert" className="rounded-xl border border-rose-500/40 bg-rose-500/10 p-4 text-sm text-rose-300">{error}</p>}
 
-      {/* Feature Highlights */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {[
-          {
-            icon: Activity,
-            title: "Live WebSockets",
-            desc: "Replay-safe Redis Pub/Sub ball delivery with automatic reconnect.",
-          },
-          {
-            icon: Target,
-            title: "Over Predictions",
-            desc: "Predict 0–5, 6–10, or 11+ runs before every over locks.",
-          },
-          {
-            icon: MessageSquare,
-            title: "Moderated Fan Chat",
-            desc: "Real-time chat protected by Redis rate limiting and AI safety.",
-          },
-          {
-            icon: Sparkles,
-            title: "Ask the Match AI",
-            desc: "Verified Q&A answers grounded strictly in stored match stats.",
-          },
-        ].map(({ icon: Icon, title, desc }) => (
-          <div key={title} className="card-surface p-4 flex items-start gap-3">
-            <div className="h-9 w-9 rounded-xl bg-pitch-500/15 border border-pitch-500/30 flex items-center justify-center shrink-0">
-              <Icon className="h-4 w-4 text-pitch-400" />
-            </div>
-            <div>
-              <h3 className="text-sm font-semibold text-white">{title}</h3>
-              <p className="text-xs text-slate-400 mt-0.5 leading-relaxed">{desc}</p>
-            </div>
-          </div>
-        ))}
-      </section>
-
-      {/* Live Matches */}
-      <section className="space-y-4">
-        <div className="flex items-center justify-between">
-          <h2 className="text-xl font-display font-bold text-white flex items-center gap-2">
-            <span className="h-2.5 w-2.5 rounded-full bg-rose-500 animate-pulse-live" />
-            Live Matches
-          </h2>
-          <Link to="/leaderboard" className="text-xs font-semibold text-pitch-400 hover:underline flex items-center gap-1">
-            <Trophy className="h-3.5 w-3.5" />
-            View Leaderboard
-          </Link>
-        </div>
-        {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            <MatchCardSkeleton />
-            <MatchCardSkeleton />
-          </div>
-        ) : liveMatches.length === 0 ? (
-          <div className="card-surface p-6 text-sm text-slate-400">
-            No live matches right now. Admins can start the demo simulator anytime.
-          </div>
+      <section>
+        <h2 className="mb-4 text-xl font-bold">Featured live matches</h2>
+        {loading ? <MatchCardSkeleton /> : live.length === 0 ? (
+          <p className="card-surface p-5 text-sm text-slate-400">No match is live right now. <Link to="/live" className="text-cyan-300">See all matches</Link>.</p>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {liveMatches.map((m) => (
-              <MatchCard key={m.id} match={m} />
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{live.map((m) => <MatchCard key={m.id} match={m} />)}</div>
+        )}
+      </section>
+
+      <section>
+        <h2 className="mb-4 text-xl font-bold">Upcoming matches</h2>
+        {upcoming.length === 0 ? <p className="card-surface p-5 text-sm text-slate-400">No upcoming fixtures scheduled.</p> : (
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {upcoming.map((m) => (
+              <div key={m.id}>
+                <MatchCard match={m} />
+                <Countdown to={m.start_time} />
+              </div>
             ))}
           </div>
         )}
       </section>
 
-      {/* Upcoming & Completed */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <section className="space-y-4">
-          <h2 className="text-lg font-display font-bold text-white">Upcoming Matches</h2>
-          {upcomingMatches.length === 0 ? (
-            <div className="card-surface p-5 text-sm text-slate-500">No upcoming fixtures scheduled.</div>
-          ) : (
-            <div className="grid gap-4">
-              {upcomingMatches.map((m) => (
-                <MatchCard key={m.id} match={m} />
-              ))}
-            </div>
-          )}
-        </section>
+      <section>
+        <h2 className="mb-4 text-xl font-bold">Platform features</h2>
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {FEATURES.map(([Icon, title, text, to]) => (
+            <Link key={title} to={to} className="rounded-2xl border border-blue-900/70 bg-[#08163a] p-5 transition hover:-translate-y-0.5 hover:border-cyan-400/60">
+              <Icon className="h-6 w-6 text-cyan-300" />
+              <h3 className="mt-3 font-bold">{title}</h3>
+              <p className="mt-1 text-sm text-slate-400">{text}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
 
-        <section className="space-y-4">
-          <h2 className="text-lg font-display font-bold text-white">Completed Results</h2>
-          {completedMatches.length === 0 ? (
-            <div className="card-surface p-5 text-sm text-slate-500">No completed matches yet.</div>
-          ) : (
-            <div className="grid gap-4">
-              {completedMatches.map((m) => (
-                <MatchCard key={m.id} match={m} />
-              ))}
-            </div>
-          )}
-        </section>
-      </div>
+      <section className="rounded-2xl border border-blue-900/70 bg-[#08163a] p-5">
+        <h2 className="flex items-center gap-2 text-xl font-bold"><Trophy className="h-5 w-5 text-amber-400" />Leaderboard</h2>
+        {boardMatch && <p className="text-xs text-slate-400">{boardMatch.title}</p>}
+        {leaders.length === 0 ? <p className="mt-3 text-sm text-slate-400">No points yet for this match. Make a prediction to appear here.</p> : (
+          <ol className="mt-3 divide-y divide-blue-900/60">
+            {leaders.map((e) => (
+              <li key={e.user_id} className="flex items-center gap-3 py-2 text-sm">
+                <b className="w-6 text-amber-300">{e.rank}</b><span className="flex-1">{e.user_name}</span><b className="text-cyan-300">{e.total_points} pts</b>
+              </li>
+            ))}
+          </ol>
+        )}
+        <Link to="/leaderboard" className="mt-3 inline-block text-sm text-cyan-300">Full leaderboard →</Link>
+      </section>
     </div>
+  );
+}
+
+// The API sends UTC times; SQLite returns them without a zone suffix.
+function Countdown({ to }) {
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+  if (!to) return null;
+  const start = Date.parse(/(Z|[+-]\d\d:\d\d)$/.test(to) ? to : `${to}Z`);
+  const left = Math.floor((start - now) / 1000);
+  if (!(left > 0)) return null;
+  const d = Math.floor(left / 86400), h = Math.floor(left / 3600) % 24, m = Math.floor(left / 60) % 60;
+  return (
+    <p className="mt-1 text-center text-sm text-cyan-300 tabular-nums" title={formatDateTime(new Date(start).toISOString())}>
+      Starts in {d > 0 && `${d}d `}{h}h {m}m {left % 60}s
+    </p>
   );
 }

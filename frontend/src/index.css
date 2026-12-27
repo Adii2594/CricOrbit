@@ -45,3 +45,18 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #2a3f66;
 }
+
+/* Cricket ground delivery effects */
+.kb-ball { animation: kbBall 0.6s ease-in both; }
+.kb-ball-shot { animation: kbShot 1.4s ease-out both; }
+.kb-boundary { animation: kbRing 0.45s ease-in-out 0.9s 3 both; }
+.kb-wicket { opacity: 0; transform-origin: 200px 272px; animation: kbBurst 1.2s ease-out 0.55s both; }
+.kb-result { animation: kbFade 0.3s ease-out 0.7s both; }
+@keyframes kbBall { to { transform: translate(var(--end-x), var(--end-y)); } }
+@keyframes kbShot { 40% { transform: translate(0, var(--hit-y)); } to { transform: translate(var(--end-x), var(--end-y)); } }
+@keyframes kbRing { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+@keyframes kbBurst { 0% { opacity: 0.9; transform: scale(0.2); } 100% { opacity: 0; transform: scale(2); } }
+@keyframes kbFade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .kb-ball, .kb-ball-shot, .kb-boundary, .kb-wicket, .kb-result { animation-duration: 1ms; animation-delay: 0ms; animation-iteration-count: 1; }
+}

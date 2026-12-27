@@ -14,7 +14,9 @@ export default function ChatPanel({ matchId, messages = [], onMessageSent, loadi
   const bottomRef = useRef(null);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+    // Scroll only the message list; scrollIntoView would also move the whole page.
+    const list = bottomRef.current?.parentElement;
+    if (list) list.scrollTop = list.scrollHeight;
   }, [messages.length]);
 
   const handleSend = async (e) => {

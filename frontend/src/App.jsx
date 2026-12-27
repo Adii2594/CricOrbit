@@ -8,6 +8,10 @@ import MatchCentrePage from "./pages/MatchCentrePage";
 import LeaderboardPage from "./pages/LeaderboardPage";
 import ProfilePage from "./pages/ProfilePage";
 import AdminDashboardPage from "./pages/AdminDashboardPage";
+import LiveMatchesPage from "./pages/LiveMatchesPage";
+import { AskPage, ChatPage, PredictionsPage } from "./pages/FeaturePages";
+import InfoPage from "./pages/InfoPage";
+import Footer from "./components/Footer";
 
 export default function App() {
   return (
@@ -18,6 +22,13 @@ export default function App() {
       <main className="flex-1 w-full px-4 pb-6">
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/live" element={<LiveMatchesPage />} />
+          <Route path="/predictions" element={<PredictionsPage />} />
+          <Route path="/chat" element={<ChatPage />} />
+          <Route path="/ask" element={<AskPage />} />
+          {["about", "contact", "privacy", "terms"].map((p) => (
+            <Route key={p} path={`/${p}`} element={<InfoPage page={p} />} />
+          ))}
           <Route path="/login" element={<LoginPage />} />
           <Route path="/signup" element={<SignupPage />} />
           <Route path="/matches/:matchId" element={<MatchCentrePage />} />
@@ -41,6 +52,7 @@ export default function App() {
           <Route path="*" element={<HomePage />} />
         </Routes>
       </main>
+      <Footer />
       </div>
     </div>
   );
